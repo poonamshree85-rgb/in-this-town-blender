@@ -189,7 +189,7 @@ def main():
 
     clear_scene()
     scene = bpy.context.scene
-    scene.render.engine = "BLENDER_EEVEE"
+    scene.render.engine = "BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items else "BLENDER_EEVEE"
     scene.render.resolution_x = timings["width"]
     scene.render.resolution_y = timings["height"]
     scene.render.resolution_percentage = args.scale
