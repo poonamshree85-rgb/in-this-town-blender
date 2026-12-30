@@ -1,0 +1,162 @@
+{
+  "title": "In This Town, Embarrassment Makes You Float",
+  "rule": "Every time you get embarrassed, you float one foot higher off the ground.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+8%",
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "beats": [
+    {
+      "id": 0,
+      "text": "In this town, every time you get embarrassed, you float one foot off the ground.",
+      "set": "street",
+      "cam": "crash_push",
+      "focus": "aven",
+      "dutch": -3.0,
+      "actors": {
+        "aven": {"pos": [0, 0, 1.2], "face": "panic", "action": "flail"},
+        "rose": {"pos": [-2.2, 0.4, 0], "face": "shock", "action": "look_up"},
+        "leo": {"pos": [2.2, 0.5, 0], "face": "laugh", "action": "point"}
+      }
+    },
+    {
+      "id": 1,
+      "text": "My friend Leo waved at the wrong person yesterday.",
+      "set": "street",
+      "cam": "push_in",
+      "focus": "leo",
+      "dutch": 2.5,
+      "actors": {
+        "leo": {"pos": [1.0, 0.2, 0.8], "face": "blush", "action": "wave"},
+        "rose": {"pos": [-1.8, 0.6, 0], "face": "confused", "action": "look_away"},
+        "aven": {"pos": [-0.3, 1.4, 0], "face": "smirk", "action": "walk"}
+      }
+    },
+    {
+      "id": 2,
+      "text": "He gently drifted straight into a streetlamp.",
+      "set": "street",
+      "cam": "close_push",
+      "focus": "leo",
+      "dutch": -2.0,
+      "actors": {
+        "leo": {"pos": [1.2, 0.1, 2.4], "face": "dizzy", "action": "flail"},
+        "aven": {"pos": [-0.8, 0.3, 0], "face": "laugh", "action": "point"}
+      }
+    },
+    {
+      "id": 3,
+      "text": "Mina called the teacher mom during roll call.",
+      "set": "plaza",
+      "cam": "push_in",
+      "focus": "mina",
+      "dutch": 3.0,
+      "actors": {
+        "mina": {"pos": [0, 0, 0.6], "face": "cry", "action": "cover_face"},
+        "leo": {"pos": [2.0, 0.5, 0], "face": "laugh", "action": "bounce"},
+        "aven": {"pos": [-2.0, 0.5, 0], "face": "shock", "action": "lean_back"}
+      }
+    },
+    {
+      "id": 4,
+      "text": "She has not come down since Tuesday.",
+      "set": "plaza",
+      "cam": "tilt_up_push",
+      "focus": "mina",
+      "dutch": -2.5,
+      "actors": {
+        "mina": {"pos": [0, 0.2, 4.2], "face": "sad", "action": "drift"},
+        "rose": {"pos": [-1.4, 0.5, 0], "face": "shock", "action": "look_up"},
+        "aven": {"pos": [1.3, 0.4, 0], "face": "nervous", "action": "look_up"}
+      }
+    },
+    {
+      "id": 5,
+      "text": "And me? I am the worst one in the entire town.",
+      "set": "street",
+      "cam": "close_push",
+      "focus": "aven",
+      "dutch": 4.0,
+      "actors": {
+        "aven": {"pos": [0, 0, 0.3], "face": "nervous", "action": "walk_heavy"},
+        "rose": {"pos": [-2.0, 0.7, 0], "face": "smile", "action": "wave"}
+      }
+    },
+    {
+      "id": 6,
+      "text": "So I wear a backpack full of bricks just to stay on the sidewalk.",
+      "set": "street",
+      "cam": "push_in",
+      "focus": "aven",
+      "dutch": -2.0,
+      "actors": {
+        "aven": {"pos": [0, 0, 0], "face": "proud", "action": "bounce"},
+        "leo": {"pos": [2.1, 0.3, 0], "face": "confused", "action": "lean_in"}
+      }
+    },
+    {
+      "id": 7,
+      "text": "Everything was fine until Rose walked right past me and smiled.",
+      "set": "plaza",
+      "cam": "push_in",
+      "focus": "rose",
+      "dutch": 2.0,
+      "actors": {
+        "rose": {"pos": [-0.5, 0, 0], "face": "smile", "action": "walk"},
+        "aven": {"pos": [1.4, 0.2, 0.1], "face": "blush", "action": "wave"}
+      }
+    },
+    {
+      "id": 8,
+      "text": "I tried to wave back, tripped on my own shoe, and dropped the backpack.",
+      "set": "plaza",
+      "cam": "crash_push",
+      "focus": "aven",
+      "dutch": -4.5,
+      "actors": {
+        "aven": {"pos": [0.4, 0, 1.0], "face": "terror", "action": "flail"},
+        "rose": {"pos": [-1.8, 0.3, 0], "face": "shock", "action": "lean_back"}
+      }
+    },
+    {
+      "id": 9,
+      "text": "Instant liftoff. Zero gravity. Total disaster.",
+      "set": "street",
+      "cam": "whip_up",
+      "focus": "aven",
+      "dutch": 4.0,
+      "actors": {
+        "aven": {"pos": [0, 0, 3.8], "face": "scream", "action": "flail"},
+        "leo": {"pos": [2.0, 0.5, 0], "face": "shock", "action": "point"},
+        "rose": {"pos": [-1.8, 0.4, 0], "face": "shock", "action": "look_up"}
+      }
+    },
+    {
+      "id": 10,
+      "text": "I yelled I AM TOTALLY FINE while crashing straight through the town banner!",
+      "set": "plaza",
+      "cam": "crash_push",
+      "focus": "aven",
+      "dutch": -5.0,
+      "actors": {
+        "aven": {"pos": [0, 0, 3.2], "face": "dizzy", "action": "spin"},
+        "mina": {"pos": [1.9, 0.8, 3.6], "face": "laugh", "action": "wave"},
+        "leo": {"pos": [-1.8, 0.4, 0], "face": "laugh", "action": "point"}
+      }
+    },
+    {
+      "id": 11,
+      "text": "Now everyone is filming me on their phones... because,",
+      "set": "street",
+      "cam": "loop_zoom",
+      "focus": "aven",
+      "dutch": -2.0,
+      "actors": {
+        "aven": {"pos": [0, 0, 1.2], "face": "panic", "action": "flail"},
+        "rose": {"pos": [-2.2, 0.4, 0], "face": "shock", "action": "look_up"},
+        "leo": {"pos": [2.2, 0.5, 0], "face": "laugh", "action": "point"}
+      }
+    }
+  ]
+}

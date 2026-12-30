@@ -1,0 +1,103 @@
+name: Render In This Town Short
+
+on:
+  workflow_dispatch:
+    inputs:
+      scale:
+        description: "Resolution % (50 = rough, 100 = 1080x1920 final)"
+        required: false
+        default: "50"
+  push:
+    branches: [main]
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install system deps
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Install Python deps
+        run: pip install edge-tts pillow
+      - name: Generate voiceover & timings
+        run: python3 scripts/prepare_audio.py
+      - name: Generate Roblox/anime face decals
+        run: python3 scripts/generate_faces.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: build-prep
+          path: build/
+
+  render-seg:
+    needs: prepare
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        seg: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: build-prep
+          path: build/
+      - name: Install Blender runtime libs
+        run: |
+          sudo apt-get update && sudo apt-get install -y \
+            ffmpeg xvfb libgl1 libegl1 libxi6 libxkbcommon0 libsm6 \
+            libxrender1 libxxf86vm1 libxfixes3 libglu1-mesa libxrandr2
+      - name: Cache Blender
+        id: cache-blender
+        uses: actions/cache@v4
+        with:
+          path: ~/blender
+          key: blender-linux-x64-v5
+      - name: Install Blender 4.2.3
+        if: steps.cache-blender.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/blender
+          curl -L https://download.blender.org/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz \
+            | tar -xJ --strip-components=1 -C ~/blender
+      - name: Render segment ${{ matrix.seg }}
+        env:
+          LIBGL_ALWAYS_SOFTWARE: "1"
+        run: |
+          xvfb-run -a -s "-screen 0 1280x720x24" \
+            ~/blender/blender --background --python scripts/render_town.py -- \
+            --seg-index ${{ matrix.seg }} --seg-count 4 --scale ${{ github.event.inputs.scale || '50' }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seg-${{ matrix.seg }}
+          path: build/segments/seg_0${{ matrix.seg }}.mp4
+
+  merge:
+    needs: [prepare, render-seg]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: build-prep
+          path: build/
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: seg-*
+          path: build/segments/
+          merge-multiple: true
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Merge video + voiceover
+        run: |
+          ls -1 build/segments/seg_*.mp4 | sort | sed "s/^/file '/;s/$/'/" > concat_vid.txt
+          ffmpeg -y -f concat -safe 0 -i concat_vid.txt -c copy build/video_silent.mp4
+          ffmpeg -y -i build/video_silent.mp4 -i build/voice.mp3 \
+            -c:v copy -c:a aac -shortest build/in_this_town_final.mp4
+          ls -lh build/in_this_town_final.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: in-this-town-final
+          path: build/in_this_town_final.mp4
