@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 import asyncio
 import json
-import os
 import subprocess
 from pathlib import Path
 import edge_tts
+from gtts import gTTS
 
 ROOT = Path(__file__).resolve().parent.parent
 SCRIPT_PATH = ROOT / "story" / "script.json"
@@ -12,16 +12,24 @@ BUILD = ROOT / "build"
 BUILD.mkdir(parents=True, exist_ok=True)
 
 
-async def synth_beat(text: str, voice: str, rate: str, out_mp3: Path, out_vtt: Path):
-    communicate = edge_tts.Communicate(text, voice=voice, rate=rate)
-    submaker = edge_tts.SubMaker()
-    with open(out_mp3, "wb") as f:
-        async for chunk in communicate.stream():
-            if chunk["type"] == "audio":
-                f.write(chunk["data"])
-            elif chunk["type"] == "WordBoundary":
-                submaker.feed(chunk)
-    out_vtt.write_text(submaker.get_srt(), encoding="utf-8")
+async def synth_beat(text: str, voice: str, rate: str, out_mp3: Path):
+    # Try edge-tts twice, then reliably fall back to gTTS
+    for attempt in range(2):
+        try:
+            communicate = edge_tts.Communicate(text, voice=voice, rate=rate)
+            with open(out_mp3, "wb") as f:
+                async for chunk in communicate.stream():
+                    if chunk["type"] == "audio":
+                        f.write(chunk["data"])
+            if out_mp3.exists() and out_mp3.stat().st_size > 1000:
+                return "edge-tts"
+        except Exception as e:
+            print(f"[warn] edge-tts attempt {attempt + 1} failed: {e}")
+            await asyncio.sleep(1.0)
+    # Fallback: gTTS (never blocked on GitHub Actions)
+    tts = gTTS(text=text, lang="en", slow=False)
+    tts.save(str(out_mp3))
+    return "gtts"
 
 
 def mp3_duration(path: Path) -> float:
@@ -51,9 +59,9 @@ async def main():
     for beat in data["beats"]:
         bid = beat["id"]
         mp3 = beats_dir / f"beat_{bid:02d}.mp3"
-        srt = beats_dir / f"beat_{bid:02d}.srt"
-        await synth_beat(beat["text"], voice, rate, mp3, srt)
+        engine = await synth_beat(beat["text"], voice, rate, mp3)
         dur = mp3_duration(mp3)
+        print(f"Beat {bid:02d}: {dur:.2f}s ({engine})")
         timeline.append({
             **beat,
             "start": round(t, 3),
