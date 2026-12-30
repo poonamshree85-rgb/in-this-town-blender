@@ -190,6 +190,14 @@ def main():
     clear_scene()
     scene = bpy.context.scene
     scene.render.engine = "BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items else "BLENDER_EEVEE"
+    if hasattr(scene, "eevee"):
+        scene.eevee.taa_render_samples = 16
+        if hasattr(scene.eevee, "use_raytracing"):
+            scene.eevee.use_raytracing = False
+        if hasattr(scene.eevee, "shadow_ray_count"):
+            scene.eevee.shadow_ray_count = 1
+        if hasattr(scene.eevee, "shadow_step_count"):
+            scene.eevee.shadow_step_count = 4
     scene.render.resolution_x = timings["width"]
     scene.render.resolution_y = timings["height"]
     scene.render.resolution_percentage = args.scale

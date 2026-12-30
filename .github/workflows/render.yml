@@ -38,7 +38,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        seg: [0, 1, 2, 3]
+        seg: [0, 1, 2, 3, 4, 5, 6, 7]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -68,7 +68,7 @@ jobs:
         run: |
           xvfb-run -a -s "-screen 0 1280x720x24" \
             ~/blender/blender --background --python-exit-code 1 --python scripts/render_town.py -- \
-            --seg-index ${{ matrix.seg }} --seg-count 4 --scale ${{ github.event.inputs.scale || '50' }}
+            --seg-index ${{ matrix.seg }} --seg-count 8 --scale ${{ github.event.inputs.scale || '50' }}
       - uses: actions/upload-artifact@v4
         with:
           name: seg-${{ matrix.seg }}
